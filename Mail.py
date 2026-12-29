@@ -69,7 +69,6 @@ class Mail(QMainWindow):
         query = escape_filter_chars(self.ui.lineEdit_users.text())
         if not query:
             return
-        
         s = Server(dc_name, use_ssl=True)
         c = Connection(s, authentication="SASL", sasl_mechanism="GSSAPI", auto_bind=True)
         filters = "(objectCategory=person)(!(userAccountControl:1.2.840.113556.1.4.803:=2))"
